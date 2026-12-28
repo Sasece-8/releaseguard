@@ -9,7 +9,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public class PullRequestTest {
+class PullRequestTest {
 
     @Test
     void shouldRejectNonPositiveId() {
@@ -94,11 +94,12 @@ public class PullRequestTest {
 
     @Test
     void shouldReturnUnmodifiableRequiredTests() {
-
+        List<TestStatus> tests = new ArrayList<>();
+        tests.add(TestStatus.PASSED);
         PullRequest pr = new PullRequest(
                 184L,
                 "Update payment retries",
-                List.of(TestStatus.PASSED)
+                tests
         );
 
         assertThrows(
